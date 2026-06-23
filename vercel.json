@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "Altstore PAL source maker/package.json", "use": "@vercel/next" }
+  ]
+}
