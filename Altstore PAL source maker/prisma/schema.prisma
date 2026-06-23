@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SourceConfig {
+  id          String @id @default(cuid())
+  name        String @default("My AltStore Source")
+  identifier  String @unique @default("com.example.altstore.source")
+  subtitle    String @default("A custom AltStore PAL source")
+  description String @default("")
+  website     String @default("")
+  iconUrl     String @default("")
+  tintColor   String @default("#007AFF")
+  customBaseURL String @default("")
+  featuredAppId String?  @unique
+  featuredApp App?  @relation("FeaturedApp", fields: [featuredAppId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model App {
+  id             String   @id @default(cuid())
+  name           String
+  bundleIdentifier String @unique
+  developerName  String   @default("")
+  subtitle       String   @default("")
+  description    String   @default("")
+  version        String   @default("1.0.0")
+  buildVersion   String   @default("1")
+  size           Int      @default(0)
+  iconUrl        String   @default("")
+  iconFileName   String   @default("")
+  screenshotUrls String   @default("[]")
+  screenshotFileNames String @default("[]")
+  ipaFileName    String   @default("")
+  ipaFileSize    Int      @default(0)
+  sourceUrl      String   @default("")
+  githubUrl      String   @default("")
+  tintColor      String   @default("#007AFF")
+  featured       Boolean  @default(false)
+  beta           Boolean  @default(false)
+  category       String   @default("")
+  permissions    String   @default("[]")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  featuredInSource SourceConfig? @relation("FeaturedApp")
+}
